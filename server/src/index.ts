@@ -1,0 +1,43 @@
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import morgan from "morgan";
+
+/* ROUTE IMPORTS */
+import projectRoutes from "./routes/projectRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+import teamRoutes from "./routes/teamRoutes.js";
+import taskRoutes from "./routes/taskRoutes.js";
+import searchRoutes from "./routes/searchRoutes.js";
+
+/* CONFIGURATION */
+const app = express();
+const port = Number(process.env.PORT) || 3001;
+
+/* MIDDLEWARE */
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+
+app.use(helmet());
+app.use(
+  helmet.crossOriginResourcePolicy({
+    policy: "cross-origin",
+  }),
+);
+
+app.use(morgan("common"));
+
+app.use(cors());
+
+/* ROUTES */
+app.use("/projects", projectRoutes);
+app.use("/users", userRoutes);
+app.use("/teams", teamRoutes);
+app.use("/tasks", taskRoutes);
+app.use("/search", searchRoutes);
+
+/* START SERVER */
+app.listen(port, "0.0.0.0", () => {
+  console.log(`Server running on port ${port}`);
+});
